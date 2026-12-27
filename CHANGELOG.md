@@ -1,10 +1,12 @@
 # Changelog
            
 
-## Unreleased
+## 0.3.0
 
 * drop support for Python 3.10 and older
 * require authlib 1.9.1 and requests 2.33.0, older versions have known vulnerabilities
+* update Materialize from 1.0.0 to 1.2.2
+* support readme-renderer 46, which adds heading anchors and footnotes to project descriptions
 * fix `aws` extra, which did not install boto3
 * fix startup with Flask 3, remove flask-markdown
 * fix OIDC login with current authlib versions
