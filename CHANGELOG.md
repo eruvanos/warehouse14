@@ -3,6 +3,8 @@
 
 ## Unreleased
 
+* drop support for Python 3.10 and older
+* require authlib 1.9.1 and requests 2.33.0, older versions have known vulnerabilities
 * fix `aws` extra, which did not install boto3
 * fix startup with Flask 3, remove flask-markdown
 * fix OIDC login with current authlib versions

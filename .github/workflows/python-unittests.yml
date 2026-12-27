@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.9"]
+        python-version: ["3.11", "3.15"]
 
     steps:
     - uses: actions/checkout@v7
@@ -32,7 +32,7 @@ jobs:
       run: uvx --python 3.13 coveralls --service=github
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        COVERALLS_FLAG_NAME: ${{ matrix.test-name }}
+        COVERALLS_FLAG_NAME: python-${{ matrix.python-version }}
         COVERALLS_PARALLEL: true
   coveralls:
     name: Indicate completion to coveralls.io
