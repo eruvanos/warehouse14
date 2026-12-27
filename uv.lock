@@ -211,9 +211,7 @@ version = "2.0.0"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.11.5' and python_full_version < '3.15' and platform_python_implementation != 'PyPy'",
-    "python_full_version >= '3.11.5' and platform_python_implementation == 'PyPy'",
     "python_full_version < '3.11.5' and platform_python_implementation != 'PyPy'",
-    "python_full_version < '3.11.5' and platform_python_implementation == 'PyPy'",
 ]
 dependencies = [
     { name = "pycparser", marker = "implementation_name != 'PyPy'" },
@@ -419,34 +417,62 @@ wheels = [
 ]
 
 [[package]]
-name = "cmarkgfm"
-version = "2022.10.27"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "cffi", version = "2.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.15' or platform_python_implementation == 'PyPy'" },
-    { name = "cffi", version = "2.1.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.15' and platform_python_implementation != 'PyPy'" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/94/29/b3c6f8bcaf9332e337f3ac178c3dd729e7148d2a478272779dd33f87b729/cmarkgfm-2022.10.27.tar.gz", hash = "sha256:93d9ac7716ea901ca0bfd18ae3b68f1f6bf51de0830c3f233ef734fcd52a0799", size = 141248, upload-time = "2022-10-26T23:19:09.079Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/f1/93/a16f4975d7557df148cffd7e86d0c152cf6f9c78d590e2376a933b2f0768/cmarkgfm-2022.10.27-cp311-cp311-macosx_10_9_x86_64.whl", hash = "sha256:670b414274edf3ecc0a950a80580e1de553c599a30658827a5d7f7bccbde5843", size = 123781, upload-time = "2022-10-26T22:21:42.694Z" },
-    { url = "https://files.pythonhosted.org/packages/70/7d/b01bd5c8fcfa28defce20b291037c6138236d02f696e09de5fb110d3eb73/cmarkgfm-2022.10.27-cp311-cp311-macosx_11_0_arm64.whl", hash = "sha256:8830dfb61251f2b677dea7ffc531c3f6037f7e9a66a14ad24bdaf3cefe2dc8c4", size = 122016, upload-time = "2022-10-26T22:21:43.898Z" },
-    { url = "https://files.pythonhosted.org/packages/96/f5/e59276f793f45709a1a85d894e315705e8f2d3b1a5a4bfe8eca757525508/cmarkgfm-2022.10.27-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:b8daf62cddc81b31a8f3c9093936c4cb75b25a8024c09f276cb027f1647e3326", size = 430321, upload-time = "2022-10-26T23:19:39.221Z" },
-    { url = "https://files.pythonhosted.org/packages/e3/92/1d6e7b4d500f6823384cfb20b57c6bf7f03277100562a51f3d81ccae9ce7/cmarkgfm-2022.10.27-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:210c0f0dbc1aadab30bc75c48b14b645414733a668df52b43058028e43a046e8", size = 435030, upload-time = "2022-10-26T23:19:40.894Z" },
-    { url = "https://files.pythonhosted.org/packages/d4/f5/77dfb96223fdd044a105121cada16d54f8cdc367d2558bbd69da6076de15/cmarkgfm-2022.10.27-cp311-cp311-manylinux_2_5_i686.manylinux1_i686.manylinux_2_17_i686.manylinux2014_i686.whl", hash = "sha256:bd6315e1036d31884bff25719636e3499a7f4593b0f7b47dc742678328f2f26f", size = 407396, upload-time = "2022-10-26T23:19:42.704Z" },
-    { url = "https://files.pythonhosted.org/packages/2a/db/c596b2ceb11861bd300835e38ccad6628ead57b61bb790a8b57f13b9b47c/cmarkgfm-2022.10.27-cp311-cp311-musllinux_1_1_aarch64.whl", hash = "sha256:b0b13eac6194d59f9d3ab44af7076221510e788572f34e25104ad47b33d960e1", size = 418900, upload-time = "2022-10-26T23:19:43.99Z" },
-    { url = "https://files.pythonhosted.org/packages/98/1f/fd83c1eca7ffe996be9d19b5f7ac57a84934f69896ae40b86192274be165/cmarkgfm-2022.10.27-cp311-cp311-musllinux_1_1_i686.whl", hash = "sha256:76beb5b50b32d7bafec2154608a037601a2186d15df95cec6ab4cc937afca365", size = 401487, upload-time = "2022-10-26T23:19:45.272Z" },
-    { url = "https://files.pythonhosted.org/packages/39/00/1d4d12bf2adcb889ea715d806e3592899ffae27a092aedc25ed07a2709ae/cmarkgfm-2022.10.27-cp311-cp311-musllinux_1_1_x86_64.whl", hash = "sha256:d3fd62dd65c3a64ced175a1447ea41b01a7ac1c0df1c8358323267c9326b7745", size = 428366, upload-time = "2022-10-26T23:19:46.524Z" },
-    { url = "https://files.pythonhosted.org/packages/ed/c3/263b2aa06bc387df82730c855e35829374f86c053715b07a361c9595b16c/cmarkgfm-2022.10.27-cp311-cp311-win32.whl", hash = "sha256:1790164f84e6b037d0b39df11f757e021a9f9c313681297a051d50bc7b5249fc", size = 114802, upload-time = "2022-10-26T22:27:01.906Z" },
-    { url = "https://files.pythonhosted.org/packages/f0/83/c9b5503f4dc0591ff41d769dd6cea6f420acad579b8113f46cf3d3229f1a/cmarkgfm-2022.10.27-cp311-cp311-win_amd64.whl", hash = "sha256:799cf03a82a7849d975a3b955798d5e439a08fb678b657c5078115dc61314674", size = 125878, upload-time = "2022-10-26T22:27:03.035Z" },
-]
-
-[[package]]
 name = "colorama"
 version = "0.4.6"
 source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/d8/53/6f443c9a4a8358a93a6792e2acffb9d9d5cb0a5cfd8802644b7b1c9a02e4/colorama-0.4.6.tar.gz", hash = "sha256:08695f5cb7ed6e0531a20572697297273c47b8cae5a63ffc6d6ed5c201be6e44", size = 27697, upload-time = "2022-10-25T02:36:22.414Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/d1/d6/3965ed04c63042e047cb6a3e6ed1a63a35087b6a609aa3a15ed8ac56c221/colorama-0.4.6-py2.py3-none-any.whl", hash = "sha256:4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6", size = 25335, upload-time = "2022-10-25T02:36:20.889Z" },
+]
+
+[[package]]
+name = "comrak"
+version = "0.0.16"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/8f/32/72e4c506737a8a9eb040a6234e2b2e62fbaf1e2ce93ff93a17b9492811cd/comrak-0.0.16.tar.gz", hash = "sha256:a3a27e1f34c66572aa25c9df3d4e658b953e3d1c5113bfa7094ced53520bf9db", size = 56064, upload-time = "2026-07-27T10:12:38.095Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/88/1b/ee3500701727a5e9be23a389c17646b92874518ae92c8b79927f729be962/comrak-0.0.16-cp311-abi3-macosx_10_12_x86_64.whl", hash = "sha256:6e527206db1dc313a807471a1c721575d3072fc11f3d02274b5b647b278b1cef", size = 552275, upload-time = "2026-07-27T10:12:18.359Z" },
+    { url = "https://files.pythonhosted.org/packages/e9/54/c14d3ffb7cc63fc27304a9b847f596f4d045cc526f8c7276269a134f7347/comrak-0.0.16-cp311-abi3-macosx_11_0_arm64.whl", hash = "sha256:a4439723a646898ce2f723bd62ef12b84a2fdf2b74f99c76721a9dda8398a1dc", size = 544155, upload-time = "2026-07-27T10:12:16.872Z" },
+    { url = "https://files.pythonhosted.org/packages/d5/e0/8d9618ef72323b0a73c19bc2cae714f0a638be80324a413779616aee7f11/comrak-0.0.16-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:16fd8458fc76a4dbf7473261e40fdff17e4af87f69133eb4d09ea8d40f61a2ef", size = 618864, upload-time = "2026-07-27T10:12:04.784Z" },
+    { url = "https://files.pythonhosted.org/packages/f5/cc/e5b1a8ee2a324beaa66397d6387b8d06fc5acbf455b4c74b96c3e09c87a0/comrak-0.0.16-cp311-cp311-manylinux_2_5_i686.manylinux1_i686.whl", hash = "sha256:7f1009a6c09138a4c0769989fd3d8a9e1627930b0b7e50cafd43709a5789a526", size = 644387, upload-time = "2026-07-27T10:11:41.928Z" },
+    { url = "https://files.pythonhosted.org/packages/d1/dd/c1993bcebcc5963ce87da88a57860eb064e392032fabb7b87c899368b2c6/comrak-0.0.16-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:6a4f3dabc0e0242c5f8be9b33824b4020e894e0930ea16c2b6cb8ac4e8230274", size = 618338, upload-time = "2026-07-27T10:12:06.371Z" },
+    { url = "https://files.pythonhosted.org/packages/d1/16/f9fb5dedaa410919e1839d2ede7f2d8b9e2b177c8447cf24eb41f23dfbf9/comrak-0.0.16-cp312-cp312-manylinux_2_5_i686.manylinux1_i686.whl", hash = "sha256:a3c59ac1edbd7b34addd4f35a352f0e4608bc851f552f9d48df1ba68a8be251d", size = 642691, upload-time = "2026-07-27T10:11:43.342Z" },
+    { url = "https://files.pythonhosted.org/packages/9a/3b/13f318ca81b7300c065e87e21ae29ddfdf47af64a022fbb8af96353f6584/comrak-0.0.16-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:5e2e960b2188efcc58f34034906e2eacadea67780b6edc4d501c522835b3d15a", size = 618043, upload-time = "2026-07-27T10:12:08.042Z" },
+    { url = "https://files.pythonhosted.org/packages/d0/d1/90ee9534ef45409416a04beb166ea84c49c4506e409523070d0c352e766d/comrak-0.0.16-cp313-cp313-manylinux_2_5_i686.manylinux1_i686.whl", hash = "sha256:34873dac10e07fdd5befae53ed95be947611224b6be60efa9e9e2aa0b5c99a5a", size = 642724, upload-time = "2026-07-27T10:11:44.828Z" },
+    { url = "https://files.pythonhosted.org/packages/cd/f9/126bae8228c7ee561ee904e9211d816c10de638e825d6558d67eb48255e6/comrak-0.0.16-cp314-abi3-win32.whl", hash = "sha256:fc4c4845dc32ee3998401740e0ed4af1ec9254a086387b070d3a68d9830795cb", size = 418435, upload-time = "2026-07-27T10:12:40.659Z" },
+    { url = "https://files.pythonhosted.org/packages/00/b0/f945f08d1fc65e9f34496e8d6e452bf0811e82e790f365340fe519dc27d2/comrak-0.0.16-cp314-abi3-win_amd64.whl", hash = "sha256:48c73528cb5b0fbc46951cb72a6b7bf782ee50e5b8d58fa8195ea8b4d1d2f113", size = 430871, upload-time = "2026-07-27T10:12:39.38Z" },
+    { url = "https://files.pythonhosted.org/packages/b0/2b/ec2a600fc5dc934a1659a5cb4a3b76bce1ae2849869b63b8ba3a44edc8a2/comrak-0.0.16-cp314-cp314-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:98bed85aef13efa1f95c51a1284ef45b0902d2409bdb9d153f9f4b1f519a4007", size = 618135, upload-time = "2026-07-27T10:12:09.596Z" },
+    { url = "https://files.pythonhosted.org/packages/26/44/285b4aa60cfc0182e862b1d1bf463aa8fec74a83feda9d02b232e7a3dc1f/comrak-0.0.16-cp314-cp314-manylinux_2_5_i686.manylinux1_i686.whl", hash = "sha256:c86c286387352ea6d3449961ca9674063d1ef07b048e5a234e0023f1b40a221b", size = 642508, upload-time = "2026-07-27T10:11:46.317Z" },
+    { url = "https://files.pythonhosted.org/packages/da/b0/34369f2153440aeb9bb461f8ecd75a601f7cb6882440b52890043a565998/comrak-0.0.16-cp314-cp314t-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:9790558f62dee76336258f86bcb5ff953d03e0fe7180480980774be950ebd6c1", size = 692721, upload-time = "2026-07-27T10:11:31.65Z" },
+    { url = "https://files.pythonhosted.org/packages/05/49/1aaeab553b877292e3e1bc165c6c7e88f374f6e7ea7633ad760bf6d275a2/comrak-0.0.16-cp314-cp314t-manylinux_2_17_armv7l.manylinux2014_armv7l.whl", hash = "sha256:d296dfc3f655b376d24dd70532a91bf6921da9cddd473cc622b2082c05a408b8", size = 649232, upload-time = "2026-07-27T10:11:36.219Z" },
+    { url = "https://files.pythonhosted.org/packages/bb/5c/3b7afc8e448cd7b4a1251e82bbd4d75f1fb3892522e59555cafc1d96ec66/comrak-0.0.16-cp314-cp314t-manylinux_2_17_ppc64le.manylinux2014_ppc64le.whl", hash = "sha256:e778d26814fa537be2138b3e4613d0e93d0ca38fa1f8d23e3897bea3c7f52823", size = 715467, upload-time = "2026-07-27T10:11:53.885Z" },
+    { url = "https://files.pythonhosted.org/packages/ea/c2/971badab285813271b19886c5a8ad9723df035b4522538e4fdbf00d062aa/comrak-0.0.16-cp314-cp314t-manylinux_2_17_s390x.manylinux2014_s390x.whl", hash = "sha256:28c7387e337d9ac047744a2ea69cc2e1f154ccebaa1404b55d43cddf309be2dc", size = 758283, upload-time = "2026-07-27T10:11:58.335Z" },
+    { url = "https://files.pythonhosted.org/packages/f6/9d/8aeda708ca64864fc9185e476c5f2836e0e756eaa096044a78d011d9f6c8/comrak-0.0.16-cp314-cp314t-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:8bbe78fd008dc14a8e846d97043fe588d08fa05833ef6d9076e5b2b668710de0", size = 618627, upload-time = "2026-07-27T10:12:11.091Z" },
+    { url = "https://files.pythonhosted.org/packages/f6/4f/eabad4867b792f65af6c1ee052f504b0c7907c15e4e80f2d364df1d52e07/comrak-0.0.16-cp314-cp314t-manylinux_2_5_i686.manylinux1_i686.whl", hash = "sha256:984cd36a060adbb7796e14675e26136d5cb9d29740e5e70ee269de91b419d3f3", size = 642613, upload-time = "2026-07-27T10:11:47.725Z" },
+    { url = "https://files.pythonhosted.org/packages/67/b6/4a4af10b0b104e3d3f5d3d287e967ff05e23b759add2ec7c51a66f754ffa/comrak-0.0.16-cp314-cp314t-musllinux_1_2_aarch64.whl", hash = "sha256:8bbf5572b2e963e0c535653bd7250bde91c08dd66a8487ac18c8bd01a06af37a", size = 871830, upload-time = "2026-07-27T10:12:19.778Z" },
+    { url = "https://files.pythonhosted.org/packages/3e/8f/65862ed664bca8778966e13c9c3599b5703bed0413dcc091b069a0ea3f50/comrak-0.0.16-cp314-cp314t-musllinux_1_2_armv7l.whl", hash = "sha256:921d306b5d42cb05831b857bd67bc49176ba2391b0df2ec5060d79be9b332d45", size = 920488, upload-time = "2026-07-27T10:12:24.555Z" },
+    { url = "https://files.pythonhosted.org/packages/8e/83/e636642bf9bc94292991f3c3551462ef072beb94920879cdf926a5a8ead0/comrak-0.0.16-cp314-cp314t-musllinux_1_2_i686.whl", hash = "sha256:814ca7670771a9f17b062a4b25b7a86637ce2fc662eded75966d70850c0c644b", size = 853682, upload-time = "2026-07-27T10:12:29.313Z" },
+    { url = "https://files.pythonhosted.org/packages/85/16/5405057818bacab4a00068106136fb92663786674b166e0420f535fc3cd9/comrak-0.0.16-cp314-cp314t-musllinux_1_2_x86_64.whl", hash = "sha256:2d843c90a7ade87408fbf8b6d6a8bdd9a855b784086ecbce9d968e61d0208a32", size = 879105, upload-time = "2026-07-27T10:12:33.759Z" },
+    { url = "https://files.pythonhosted.org/packages/6b/ff/07d345568060d2763b85715b68b045e33d4df2965b41e3d7a8743b5e0ea0/comrak-0.0.16-cp315-abi3.abi3t-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:53ce74a0052810be0ceb78ed2f0c7cdb92d66c6fd6d56c007ff7f6aab80daf32", size = 622935, upload-time = "2026-07-27T10:12:12.674Z" },
+    { url = "https://files.pythonhosted.org/packages/60/6b/40fad6386d20690959f161fdc526bb99fcdf898ce8217349de7758656589/comrak-0.0.16-cp315-abi3.abi3t-manylinux_2_5_i686.manylinux1_i686.whl", hash = "sha256:aa3d73ce79522a14893f640be088d033e7b949c5dd959cf92b303e7e8b8dba3d", size = 646372, upload-time = "2026-07-27T10:11:49.155Z" },
+    { url = "https://files.pythonhosted.org/packages/98/fc/b784c553f00013d0a31c7a2a6c12f0367dd31ad8f36be16be30ebae1f7fc/comrak-0.0.16-cp39-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:768faa7b1912b62ea454b89c5a3e22ccbe23f10d8662c53400ee1b3b7fa5c0bc", size = 700253, upload-time = "2026-07-27T10:11:33.302Z" },
+    { url = "https://files.pythonhosted.org/packages/89/53/4c2cb44824fb6b662f4f40c947c2a57cd2474c01dc3e164777d28431602f/comrak-0.0.16-cp39-abi3-manylinux_2_17_armv7l.manylinux2014_armv7l.whl", hash = "sha256:87e4d62ef35a2073ae97d225895028c051c7ee573405b5fe5b99709f67b97eb4", size = 656018, upload-time = "2026-07-27T10:11:37.555Z" },
+    { url = "https://files.pythonhosted.org/packages/7f/66/b2fbf6c82033add1ccab7413416ad19c7b879f4cac3963776d6e933308e1/comrak-0.0.16-cp39-abi3-manylinux_2_17_ppc64le.manylinux2014_ppc64le.whl", hash = "sha256:f61b86065916cabd8b003133b79b11cfc634bf8cf947aaa7f7972e87d2fa5ec7", size = 720218, upload-time = "2026-07-27T10:11:55.45Z" },
+    { url = "https://files.pythonhosted.org/packages/59/c5/6bc10b3bdfe270ceaa8ea6f3334a4d74f403bd0f5a0db7051d2383c24e9d/comrak-0.0.16-cp39-abi3-manylinux_2_17_s390x.manylinux2014_s390x.whl", hash = "sha256:ee371ee417020dc53d7b1a57e191793710e1693605223cf9f38c0943275625cf", size = 765476, upload-time = "2026-07-27T10:11:59.851Z" },
+    { url = "https://files.pythonhosted.org/packages/f1/42/6a34cefdb4ee6a3c90e7017c2d438304b1bd2bb0d262a412042eccb44210/comrak-0.0.16-cp39-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:0142dbc052d15b60d144999c60683e8dae2490f1cdaab5f2f08a59028b550568", size = 879396, upload-time = "2026-07-27T10:12:21.244Z" },
+    { url = "https://files.pythonhosted.org/packages/82/67/0a87eae34bfd082106eb388b7708444ac51672016167d83268d0a2ec1ce0/comrak-0.0.16-cp39-abi3-musllinux_1_2_armv7l.whl", hash = "sha256:065d31040abe7544f77a36709c75d7764255be5917eda108f1c930bf807777aa", size = 930683, upload-time = "2026-07-27T10:12:26.083Z" },
+    { url = "https://files.pythonhosted.org/packages/45/6e/f8b5dfc3f891c74ae2028f0edbf5b5bd4a9c48fe4c57db7c1cb69263aa3e/comrak-0.0.16-cp39-abi3-musllinux_1_2_i686.whl", hash = "sha256:d1a17fb510f6c82bba3daf6f24e259ceb73b3abf989b9b1d10546bfd0d1baa14", size = 859933, upload-time = "2026-07-27T10:12:30.917Z" },
+    { url = "https://files.pythonhosted.org/packages/90/69/69be44f0f986d3021a84ba363426c2f33e2b5c53e952b6acbd46ab2fdb97/comrak-0.0.16-cp39-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:187770273c74749746f7fda91313620851552fe6afd96c8601efac5e52563926", size = 885735, upload-time = "2026-07-27T10:12:35.39Z" },
+    { url = "https://files.pythonhosted.org/packages/0e/11/a0c5cf3c53d679e41a97b7f01df44df2f03e0d2ce7df9860f2d8a47c4428/comrak-0.0.16-pp311-pypy311_pp73-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:1bb98eb6ea3035c3f39914733fb764cfe98a8ea61c79fbbd6e9a8d92fd247a46", size = 695210, upload-time = "2026-07-27T10:11:34.724Z" },
+    { url = "https://files.pythonhosted.org/packages/8e/d1/8abe4f94cdd33a1f8291f0e5d352146939741dc059d1777de30f3fa0828b/comrak-0.0.16-pp311-pypy311_pp73-manylinux_2_17_armv7l.manylinux2014_armv7l.whl", hash = "sha256:a41e4c11bf9ca9d08234e15bd42e95a40bff6780024eff9e5ac1b82ec92059c3", size = 653419, upload-time = "2026-07-27T10:11:39.072Z" },
+    { url = "https://files.pythonhosted.org/packages/87/3f/ef5401166af06d2946d87b42aedf4d3492f230a46cc2788238ad0fbb6855/comrak-0.0.16-pp311-pypy311_pp73-manylinux_2_17_ppc64le.manylinux2014_ppc64le.whl", hash = "sha256:f2a96811ca48224d493c257427c8967d2f2c84041927dc8e37d89c5a2c6e790c", size = 716753, upload-time = "2026-07-27T10:11:56.841Z" },
+    { url = "https://files.pythonhosted.org/packages/6c/95/76b09b1e8f691effbd1f6a9c7d1cbc22e2077e0e10433a3cddb9ba046a82/comrak-0.0.16-pp311-pypy311_pp73-manylinux_2_17_s390x.manylinux2014_s390x.whl", hash = "sha256:f39d9b7b1bc3018ff34f4125e6a5b773e8830a0a26bb15401f3abcdf90ecc96d", size = 760044, upload-time = "2026-07-27T10:12:01.797Z" },
+    { url = "https://files.pythonhosted.org/packages/97/1a/c2db8b17bb81ba186a02cda4e0a5a85e0162a5eb230c5a9404705ed38bf2/comrak-0.0.16-pp311-pypy311_pp73-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:7fcf7cb1151870a5390df7ca1659fb9f98dbf3bdde2fdd6c3d9bf00802965870", size = 620927, upload-time = "2026-07-27T10:12:15.471Z" },
+    { url = "https://files.pythonhosted.org/packages/1e/9e/00888c6fce3e46a5f6d962067571d519eec40d366208f7904e14fc1ebb00/comrak-0.0.16-pp311-pypy311_pp73-manylinux_2_5_i686.manylinux1_i686.whl", hash = "sha256:9918c35ecccee7b207d4877520058a2169efeb347fb19e039f7b1c5902e94fca", size = 646607, upload-time = "2026-07-27T10:11:52.469Z" },
+    { url = "https://files.pythonhosted.org/packages/fc/c4/30991ff1482e736b62178633b419f7014ce2a4587005a0ad216f24df2e84/comrak-0.0.16-pp311-pypy311_pp73-musllinux_1_2_aarch64.whl", hash = "sha256:f0530b214825fe1b754ffec06c181931ce174c2969c6cefeae84d0fed322fb3e", size = 873736, upload-time = "2026-07-27T10:12:22.971Z" },
+    { url = "https://files.pythonhosted.org/packages/fb/a8/9fc9fd3ef22b4cfd6604c88c2e8ecf1ea874e5ad07144b847e827af5b2e2/comrak-0.0.16-pp311-pypy311_pp73-musllinux_1_2_armv7l.whl", hash = "sha256:f8e5a77283efe7656fbdf418a4ea530f1df234405ab0489b9772b60de0a499c5", size = 927280, upload-time = "2026-07-27T10:12:27.734Z" },
+    { url = "https://files.pythonhosted.org/packages/de/10/f5e9de633154a3c04e01cddaf8b74e919f7bb2ba33c83c0476278e227a69/comrak-0.0.16-pp311-pypy311_pp73-musllinux_1_2_i686.whl", hash = "sha256:d765c9398f70648cf7cbccfcd64f96cf768f33e4441353951fd85bad686906c7", size = 857129, upload-time = "2026-07-27T10:12:32.357Z" },
+    { url = "https://files.pythonhosted.org/packages/a2/dd/b30dfda0242f56b34a9bad2da7b5627e6888c28b4656550af9b0df5c0425/comrak-0.0.16-pp311-pypy311_pp73-musllinux_1_2_x86_64.whl", hash = "sha256:e609d77c10b0c010f0e1ec845a49375603a9b8a7f8e402eaca4001334012d84e", size = 881718, upload-time = "2026-07-27T10:12:36.884Z" },
 ]
 
 [[package]]
@@ -1623,21 +1649,21 @@ wheels = [
 
 [[package]]
 name = "readme-renderer"
-version = "44.0"
+version = "46.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "docutils" },
     { name = "nh3" },
     { name = "pygments" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/5a/a9/104ec9234c8448c4379768221ea6df01260cd6c2ce13182d4eac531c8342/readme_renderer-44.0.tar.gz", hash = "sha256:8712034eabbfa6805cacf1402b4eeb2a73028f72d1166d6f5cb7f9c047c5d1e1", size = 32056, upload-time = "2024-07-08T15:00:57.805Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/25/d7/9309494fad74ee831d4546f69325b5519f37c6dfb2d9ba495db8c6d4f4ca/readme_renderer-46.0.tar.gz", hash = "sha256:af3e964914f6310a33ff67b72a4bdd940bed8d7c3bdecd2d14f40edf284bfe90", size = 38382, upload-time = "2026-08-28T15:18:32.49Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e1/67/921ec3024056483db83953ae8e48079ad62b92db7880013ca77632921dd0/readme_renderer-44.0-py3-none-any.whl", hash = "sha256:2fbca89b81a08526aadf1357a8c2ae889ec05fb03f5da67f9769c9a592166151", size = 13310, upload-time = "2024-07-08T15:00:56.577Z" },
+    { url = "https://files.pythonhosted.org/packages/4b/72/ac5ca81fe9121fcaa9d828d21017cba00a16a98e4ea5fb60c878f93dda4f/readme_renderer-46.0-py3-none-any.whl", hash = "sha256:d0dae1f74bb273b534770cb4cccb6bb78735540afdb03c2146f4e19dcd412560", size = 14239, upload-time = "2026-08-28T15:18:31.132Z" },
 ]
 
 [package.optional-dependencies]
 md = [
-    { name = "cmarkgfm" },
+    { name = "comrak" },
 ]
 
 [[package]]
@@ -1902,7 +1928,7 @@ requires-dist = [
     { name = "flask-wtf", specifier = ">=1.1.1,<2" },
     { name = "pydantic", specifier = ">=1.8.2,<3.0.0" },
     { name = "pypitoken", specifier = ">=6.0.3,<8.0.0" },
-    { name = "readme-renderer", extras = ["md"], specifier = ">=37.3,<45.0" },
+    { name = "readme-renderer", extras = ["md"], specifier = ">=37.3,<47.0" },
     { name = "requests", specifier = ">=2.33.0,<3" },
 ]
 provides-extras = ["aws"]
