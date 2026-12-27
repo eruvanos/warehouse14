@@ -6,6 +6,8 @@
 * fix `aws` extra, which did not install boto3
 * fix startup with Flask 3, remove flask-markdown
 * fix OIDC login with current authlib versions
+* fix OIDC logout
+* fix ignored `user_id_field` option of `OIDCAuthenticator`, accounts are now named by the configured claim instead of `email`
 
 ## 0.2.0
 

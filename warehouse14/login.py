@@ -1,6 +1,6 @@
 import urllib
 from abc import ABCMeta, abstractmethod
-from typing import Dict
+from typing import Dict, Optional
 from urllib.parse import urlencode
 
 import flask_login
@@ -42,15 +42,17 @@ class Authenticator(metaclass=ABCMeta):
 class OIDCAuthenticator(Authenticator):
     app: Flask
 
-    def __init__(self, app=None, **kwargs):
+    def __init__(self, app=None, user_id_field: Optional[str] = None, **kwargs):
         """
-        kwargs are passed to the underlying authlib client if they are listed in OAUTH_CLIENT_PARAMS.
+        :param user_id_field: id token claim used as account name,
+            defaults to app config `OIDC_USER_ID_FIELD` or `email`
+        :param kwargs: passed to the underlying authlib client if they are listed in OAUTH_CLIENT_PARAMS.
         """
         self.oauth = None
+        self.user_id_field = user_id_field
 
-        valid_oidc_parameters = OAUTH_CLIENT_PARAMS + ("user_id_field",)
         self.oidc_config = {
-            k: v for k, v in kwargs.items() if k.lower() in valid_oidc_parameters
+            k: v for k, v in kwargs.items() if k.lower() in OAUTH_CLIENT_PARAMS
         }
 
         if app:
@@ -76,14 +78,19 @@ class OIDCAuthenticator(Authenticator):
             )
 
     def logout(self) -> Response:
-        url = urllib.parse.urlsplit(request.url)
-        logout_url = urllib.parse.urlsplit(
-            self.oauth.oidc.load_server_metadata().get("end_session_endpoint")
+        end_session_endpoint = self.oauth.oidc.load_server_metadata().get(
+            "end_session_endpoint"
         )
+        if end_session_endpoint is None:
+            # Optional for providers, the local session is already closed
+            return redirect("/")
+
+        url = urllib.parse.urlsplit(request.url)
+        logout_url = urllib.parse.urlsplit(end_session_endpoint)
         logout_url = logout_url._replace(
             query=urlencode({"redirect_uri": f"{url.scheme}://{url.netloc}"})
         )
-        return redirect(logout_url.to_url())
+        return redirect(logout_url.geturl())
 
     def _redirect_to_auth_server(self):
         # Store origin url to redirect after login
@@ -98,8 +105,10 @@ class OIDCAuthenticator(Authenticator):
         token = self.oauth.oidc.authorize_access_token()
         user: Dict = token["userinfo"]
 
-        user_id_field = self.app.config.get("OIDC_USER_ID_FIELD", "email")
-        self._login_user_with_id(user.get(user_id_field))
+        user_id_field = self.user_id_field or self.app.config.get(
+            "OIDC_USER_ID_FIELD", "email"
+        )
+        self._login_user_with_id(user[user_id_field])
 
         next_url = session.pop("next", "/")
         return redirect(next_url)

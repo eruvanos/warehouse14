@@ -16,6 +16,7 @@ class OIDCProvider:
 
     def __init__(self):
         self.nonce = None
+        self.end_session_endpoint = None
         self._key = JsonWebKey.generate_key(
             "RSA", 2048, {"kid": "test-key"}, is_private=True
         )
@@ -29,13 +30,16 @@ class OIDCProvider:
         self.url = self.server.url
 
     def _metadata(self):
-        return {
+        metadata = {
             "issuer": self.url,
             "authorization_endpoint": f"{self.url}/authorize",
             "token_endpoint": f"{self.url}/token",
             "jwks_uri": f"{self.url}/jwks",
             "id_token_signing_alg_values_supported": ["RS256"],
         }
+        if self.end_session_endpoint:
+            metadata["end_session_endpoint"] = self.end_session_endpoint
+        return metadata
 
     def _jwks(self):
         return {"keys": [self._key.as_dict(is_private=False)]}
@@ -46,7 +50,7 @@ class OIDCProvider:
             {"alg": "RS256", "kid": "test-key"},
             {
                 "iss": self.url,
-                "sub": "1",
+                "sub": "user-1",
                 "aud": CLIENT_ID,
                 "iat": now,
                 "exp": now + 60,
@@ -71,13 +75,22 @@ def provider():
 
 
 @fixture
-def client(db, storage, provider):
-    auth = OIDCAuthenticator(
-        client_id=CLIENT_ID,
-        client_secret="secret",
-        server_metadata_url=f"{provider.url}/.well-known/openid-configuration",
-    )
-    return create_app(db, storage, auth).test_client()
+def create_client(db, storage, provider):
+    def create(app_config=None, **kwargs):
+        auth = OIDCAuthenticator(
+            client_id=CLIENT_ID,
+            client_secret="secret",
+            server_metadata_url=f"{provider.url}/.well-known/openid-configuration",
+            **kwargs,
+        )
+        return create_app(db, storage, auth, app_config=app_config).test_client()
+
+    return create
+
+
+@fixture
+def client(create_client):
+    return create_client()
 
 
 def start_login(client, provider):
@@ -89,11 +102,14 @@ def start_login(client, provider):
     return {k: v[0] for k, v in parse_qs(urlsplit(res.location).query).items()}
 
 
-def test_login_redirects_to_requested_page(client, provider, db):
+def login(client, provider):
     params = start_login(client, provider)
     provider.nonce = params["nonce"]
+    return client.get("/oauth", query_string={"code": "1", "state": params["state"]})
 
-    res = client.get("/oauth", query_string={"code": "1", "state": params["state"]})
+
+def test_login_redirects_to_requested_page(client, provider, db):
+    res = login(client, provider)
 
     assert res.status_code == 302
     assert res.location == "http://localhost/projects"
@@ -109,3 +125,55 @@ def test_login_rejects_id_token_with_wrong_nonce(client, provider, db):
 
     assert client.get("/projects").status_code == 302
     assert db.account_get("user@example.com") is None
+
+
+def test_login_uses_user_id_field(create_client, provider, db):
+    client = create_client(
+        user_id_field="sub", app_config={"OIDC_USER_ID_FIELD": "email"}
+    )
+
+    login(client, provider)
+
+    assert client.get("/projects").status_code == 200
+    assert db.account_get("user-1") is not None
+    assert db.account_get("user@example.com") is None
+
+
+def test_login_uses_user_id_field_from_app_config(create_client, provider, db):
+    client = create_client(app_config={"OIDC_USER_ID_FIELD": "sub"})
+
+    login(client, provider)
+
+    assert client.get("/projects").status_code == 200
+    assert db.account_get("user-1") is not None
+
+
+def test_login_rejects_id_token_without_user_id_field(create_client, provider):
+    client = create_client(user_id_field="preferred_username")
+
+    login(client, provider)
+
+    assert client.get("/projects").status_code == 302
+
+
+def test_logout_redirects_to_provider(client, provider):
+    provider.end_session_endpoint = f"{provider.url}/logout"
+    login(client, provider)
+
+    res = client.get("/logout")
+
+    assert res.status_code == 302
+    assert (
+        res.location == f"{provider.url}/logout?redirect_uri=http%3A%2F%2Flocalhost"
+    )
+    assert client.get("/projects").status_code == 302
+
+
+def test_logout_without_end_session_endpoint(client, provider):
+    login(client, provider)
+
+    res = client.get("/logout")
+
+    assert res.status_code == 302
+    assert res.location == "/"
+    assert client.get("/projects").status_code == 302
