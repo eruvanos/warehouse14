@@ -60,6 +60,9 @@ dev = [
     "blinker>=1.9.0,<2",
 ]
 
+# Tools only used in GitHub workflows
+ci = ["coveralls>=4.1.0,<5"]
+
 [tool.uv]
 # pyppeteer is unmaintained and pins urllib3<2, which has known vulnerabilities
 override-dependencies = ["urllib3>=2.8.0,<3"]
