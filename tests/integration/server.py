@@ -55,7 +55,7 @@ class FlaskTestServer(Thread):
 
     def shutdown_server(self):
         requests.get("http://localhost:%s/shutdown" % self.port)
-        self.join(30)
+        self.join(5)
 
     def run(self):
         self.app.run(host="127.0.0.1", port=self.port)
