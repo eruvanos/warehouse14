@@ -10,3 +10,4 @@ dist/
 !fixtures/mypkg/dist
 
 __pycache__
+tmp/
