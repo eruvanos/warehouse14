@@ -14,12 +14,23 @@ uv build                              # build sdist and wheel
 
 ### Release
 
+Rename the `Unreleased` section in `CHANGELOG.md` to the new version, then bump, tag and push.
 `uv version` updates `pyproject.toml` and `uv.lock`.
 
 ```bash
 uv version --bump minor
 git commit -am "Release v$(uv version --short)"
 git tag "v$(uv version --short)"
+git push --atomic origin main "v$(uv version --short)"
+```
+
+The tag starts the `Release` workflow, which runs the unit tests, publishes to PyPI
+and creates the GitHub release with the changelog notes.
+
+An existing tag can be released manually, `dry_run` defaults to `true`:
+
+```bash
+gh workflow run release.yml -f tag=v0.3.0 -f dry_run=false
 ```
 
 ## Run local instance for testing
