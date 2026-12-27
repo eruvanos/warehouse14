@@ -94,9 +94,9 @@ class OIDCAuthenticator(Authenticator):
         return oidc.authorize_redirect(redirect_uri)
 
     def _auth(self):
-        oidc_client = self.oauth.oidc
-        token = oidc_client.authorize_access_token()
-        user: Dict = oidc_client.parse_id_token(token)
+        # Validates the id token, including the nonce, and provides the claims as userinfo
+        token = self.oauth.oidc.authorize_access_token()
+        user: Dict = token["userinfo"]
 
         user_id_field = self.app.config.get("OIDC_USER_ID_FIELD", "email")
         self._login_user_with_id(user.get(user_id_field))

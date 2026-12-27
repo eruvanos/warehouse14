@@ -5,6 +5,7 @@
 
 * fix `aws` extra, which did not install boto3
 * fix startup with Flask 3, remove flask-markdown
+* fix OIDC login with current authlib versions
 
 ## 0.2.0
 
