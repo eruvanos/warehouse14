@@ -11,6 +11,7 @@
 * fix OIDC logout
 * fix ignored `user_id_field` option of `OIDCAuthenticator`, accounts are now named by the configured claim instead of `email`
 * fix project page for description content types with parameters (e.g. `text/markdown; charset=UTF-8`) and unknown types
+* fix project page showing "None" for empty or invalid descriptions, invalid ones are shown as plain text
 
 ## 0.2.0
 

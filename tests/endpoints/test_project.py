@@ -76,6 +76,9 @@ def test_project_page_shows_details(html_client, app, db, storage):
         ("", "*italic*", "<em>italic</em>"),
         (None, "*italic*", "<em>italic</em>"),
         ("text/html", "<b>unknown</b>", "&lt;b&gt;unknown&lt;/b&gt;"),
+        ("text/x-rst", ".. nope:: <b>", ".. nope:: &lt;b&gt;"),  # invalid rst
+        ("text/x-rst", "", ""),
+        ("text/markdown", "", ""),
     ],
 )
 def test_project_page_renders_description(
@@ -95,6 +98,7 @@ def test_project_page_renders_description(
 
     assert res.status_code == 200, res.text
     assert expected in res.text
+    assert "None" not in res.html.text
 
 
 def test_project_form_returns_form_template(html_client, app, db, storage):

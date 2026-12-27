@@ -176,6 +176,9 @@ def create_app(
         content_type, _ = parse_options_header(latest_version.description_content_type)
         renderer = _RENDERERS.get(content_type.lower(), readme_renderer.txt)
         readme = renderer.render(latest_version.description)
+        if readme is None:
+            # Renderers return None for invalid or empty descriptions
+            readme = readme_renderer.txt.render(latest_version.description)
 
         grouped_classifiers = defaultdict(list)
         for classifier in latest_version.classifiers:
