@@ -11,3 +11,4 @@ dist/
 
 __pycache__
 tmp/
+dynamodb-local-metadata.json

@@ -5,10 +5,9 @@ import requests
 import requests_html
 from flask import Flask
 from pytest import fixture
-from wsgiadapter import WSGIAdapter
 
 import warehouse14
-from tests import PROJECT_BASE_PATH
+from tests import PROJECT_BASE_PATH, WSGIAdapter
 from warehouse14 import simple_api
 from warehouse14.models import Version, File, Project
 from warehouse14.repos import DBBackend

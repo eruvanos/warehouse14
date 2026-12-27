@@ -1,8 +1,8 @@
 import requests_html
 from pytest import fixture
 from requests_html import HTMLResponse
-from wsgiadapter import WSGIAdapter
 
+from tests import WSGIAdapter
 from tests.endpoints import login
 from warehouse14 import create_app
 

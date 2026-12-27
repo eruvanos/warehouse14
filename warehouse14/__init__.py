@@ -11,7 +11,6 @@ import readme_renderer.rst
 import readme_renderer.txt
 from flask import Flask, render_template, redirect, url_for, abort, request, flash
 from flask_login import LoginManager, login_required, current_user, logout_user
-from flaskext.markdown import Markdown
 
 from warehouse14 import simple_api, group_routes
 from warehouse14.forms import CreateProjectForm, CreateAPITokenForm
@@ -43,7 +42,6 @@ def create_app(
     app.secret_key = session_secret
     if app_config:
         app.config.update(**app_config)
-    Markdown(app, extensions=["footnotes", "fenced_code"])
 
     log = app.logger
     if kwargs:

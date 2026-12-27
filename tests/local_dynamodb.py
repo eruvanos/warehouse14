@@ -29,9 +29,9 @@ class LocalDynamoDB:
             timeout=60,
         )
 
-        # Write random credentials into env
-        self.aws_access_key = str(uuid4())
-        self.aws_secret_access_key = str(uuid4())
+        # Write random credentials into env, DynamoDB local only accepts alphanumeric access keys
+        self.aws_access_key = uuid4().hex
+        self.aws_secret_access_key = uuid4().hex
         self.region = str(uuid4())
 
         os.environ["AWS_ACCESS_KEY_ID"] = self.aws_access_key

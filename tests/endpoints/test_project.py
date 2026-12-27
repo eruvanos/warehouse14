@@ -1,9 +1,8 @@
 import requests_html
 from pytest import fixture
 from requests_html import HTMLResponse
-from wsgiadapter import WSGIAdapter
 
-from tests import captured_templates
+from tests import WSGIAdapter, captured_templates
 from tests.endpoints import login
 from tests.test_simple_api import given_project_with_file
 from warehouse14 import create_app, Project

@@ -1,26 +1,17 @@
-import os
 import socket
-import sys
 import time
 from threading import Thread
 
-import requests
-from flask import request, Flask
+from flask import Flask
+from werkzeug.serving import make_server
 
 
 class FlaskTestServer(Thread):
     def __init__(self, app: Flask, port=5000):
         super().__init__(daemon=True)
         self.port = port
-        self.app = app
-
-        # Disable banners
-        cli = sys.modules["flask.cli"]
-        cli.show_server_banner = lambda *x: None
-        self.app.env = "development"
-
         self.url = "http://localhost:%s" % self.port
-        self.app.add_url_rule("/shutdown", view_func=self._shutdown_server)
+        self._server = make_server("127.0.0.1", port, app, threaded=True)
 
     @staticmethod
     def get_open_port():
@@ -46,16 +37,9 @@ class FlaskTestServer(Thread):
         else:
             raise Exception("Timeout: Server not available")
 
-    @staticmethod
-    def _shutdown_server():
-        if "werkzeug.server.shutdown" not in request.environ:
-            raise RuntimeError("Not running the development server")
-        request.environ["werkzeug.server.shutdown"]()
-        return "Server shutting down..."
-
     def shutdown_server(self):
-        requests.get("http://localhost:%s/shutdown" % self.port)
+        self._server.shutdown()
         self.join(5)
 
     def run(self):
-        self.app.run(host="127.0.0.1", port=self.port)
+        self._server.serve_forever()
