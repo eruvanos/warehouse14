@@ -11,6 +11,7 @@ import readme_renderer.rst
 import readme_renderer.txt
 from flask import Flask, render_template, redirect, url_for, abort, request, flash
 from flask_login import LoginManager, login_required, current_user, logout_user
+from werkzeug.http import parse_options_header
 
 from warehouse14 import simple_api, group_routes
 from warehouse14.forms import CreateProjectForm, CreateAPITokenForm
@@ -20,8 +21,7 @@ from warehouse14.repos import DBBackend
 from warehouse14.storage import SimpleFileStorage, PackageStorage
 
 _RENDERERS = {
-    None: readme_renderer.rst,  # Default if description_content_type is None
-    "": readme_renderer.rst,  # Default if description_content_type is None
+    "": readme_renderer.rst,  # Default if description_content_type is not set
     "text/plain": readme_renderer.txt,
     "text/x-rst": readme_renderer.rst,
     "text/markdown": readme_renderer.markdown,
@@ -171,8 +171,10 @@ def create_app(
             return render_template("project/project.html", project=project)
 
         metadata = latest_version.metadata
-        # Render description depending on the type (plain, rst, markdown)
-        renderer = _RENDERERS[latest_version.description_content_type]
+        # Render description depending on the type (plain, rst, markdown),
+        # ignores parameters like charset, unknown types are shown as plain text
+        content_type, _ = parse_options_header(latest_version.description_content_type)
+        renderer = _RENDERERS.get(content_type.lower(), readme_renderer.txt)
         readme = renderer.render(latest_version.description)
 
         grouped_classifiers = defaultdict(list)
