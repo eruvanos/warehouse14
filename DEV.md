@@ -1,19 +1,41 @@
 # Warehouse14 Developer information
 
+## Setup
+
+The project is managed with [uv](https://docs.astral.sh/uv/) (0.14 or newer).
+
+```bash
+uv sync                               # create .venv with all locked dependencies
+uv run pytest -m "not integration"    # unit tests
+uv run pytest -m integration          # integration tests
+uv lock --upgrade-package <package>   # update a single dependency
+uv build                              # build sdist and wheel
+```
+
+### Release
+
+`uv version` updates `pyproject.toml` and `uv.lock`.
+
+```bash
+uv version --bump minor
+git commit -am "Release v$(uv version --short)"
+git tag "v$(uv version --short)"
+```
+
 ## Run local instance for testing
 
-`run_local.py` starts local test setup with dynamodb and s3.
+`local_run.py` starts local test setup with dynamodb and s3.
 For login, a simple formfield is provided.
 
 ```bash
-python run_local.py
+uv run local_run.py
 ```
 
 ## Important Commands
 
 ### Generate code highlighting
 ```
-pygmentize -f html -S default>app/static/css/pygments.css
+uv run pygmentize -f html -S default>app/static/css/pygments.css
 ```
   
 ## Implementation details

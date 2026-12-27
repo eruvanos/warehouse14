@@ -1,5 +1,5 @@
-# This workflow will install Python dependencies, run tests and lint with a variety of Python versions
-# For more information see: https://help.github.com/actions/language-and-framework-guides/using-python-with-github-actions
+# This workflow installs the locked dependencies with uv and runs the unit tests
+# For more information see: https://docs.astral.sh/uv/guides/integration/github/
 
 name: Unit Tests
 
@@ -16,28 +16,20 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: [3.8, 3.9]
+        python-version: ["3.9"]
 
     steps:
     - uses: actions/checkout@v7
-    - name: Set up Python ${{ matrix.python-version }}
-      uses: actions/setup-python@v7
+    - name: Set up uv with Python ${{ matrix.python-version }}
+      uses: astral-sh/setup-uv@v10.4.2
       with:
         python-version: ${{ matrix.python-version }}
     - name: Install dependencies
-      run: |
-        python -m pip install --upgrade pip
-        python -m pip install poetry coveralls pytest-cov
-        poetry install
-      env:
-        POETRY_VIRTUALENVS_CREATE: false
+      run: uv sync --locked
     - name: Test with pytest
-      run: |
-        pytest --cov=warehouse14 -m "not integration"
-      env:
-        POETRY_VIRTUALENVS_CREATE: false
+      run: uv run --no-sync pytest --cov=warehouse14 -m "not integration"
     - name: Upload coverage data to coveralls.io
-      run: coveralls --service=github
+      run: uvx --python 3.13 coveralls --service=github
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         COVERALLS_FLAG_NAME: ${{ matrix.test-name }}
@@ -46,11 +38,13 @@ jobs:
     name: Indicate completion to coveralls.io
     needs: test
     runs-on: ubuntu-latest
-    container: python:3-slim
     steps:
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: false
+          ignore-empty-workdir: true
       - name: Finished
-        run: |
-          pip3 install --upgrade coveralls
-          coveralls --service=github --finish
+        run: uvx --python 3.13 coveralls --service=github --finish
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

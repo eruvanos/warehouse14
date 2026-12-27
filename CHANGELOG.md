@@ -1,6 +1,11 @@
 # Changelog
            
 
+## Unreleased
+
+* fix `aws` extra, which did not install boto3
+* fix startup with Flask 3, remove flask-markdown
+
 ## 0.2.0
 
 * bump pydantic from 1.8.2 to 1.10.7 
