@@ -34,5 +34,5 @@ if __name__ == "__main__":
         app.debug = True
         app.templates_auto_reload = True
 
-        print("Start here -> http://localhost:5000")
+        print("Start here -> http://127.0.0.1:5000/_local_login")
         app.run()
